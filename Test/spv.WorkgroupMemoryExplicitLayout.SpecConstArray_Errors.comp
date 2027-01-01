@@ -1,0 +1,16 @@
+#version 460 core
+#extension GL_EXT_shared_memory_block : require
+
+layout(local_size_x = 32, local_size_y = 1, local_size_z = 1) in;
+
+layout(constant_id = 0) const uint SharedRows = 1u;
+layout(constant_id = 1) const uint SharedColumns = 1u;
+
+layout(std430) shared InputSH {
+    float sh_1d[SharedColumns];
+    float sh_outer[SharedRows][4u];
+    layout(offset = 0) float sh[SharedRows][SharedColumns];
+    layout(offset = 0) uvec4 sh_uv4[SharedRows][SharedColumns / 4u];
+};
+
+void main() {}
